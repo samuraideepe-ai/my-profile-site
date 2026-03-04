@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>양진수 - 이커머스 판매업</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-950/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <a href="#home" class="text-2xl font-bold text-indigo-500 hover:text-indigo-400 transition">JS</a>
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">소개</a>
+                <a href="#skills" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">기술</a>
+                <a href="#projects" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">프로젝트</a>
+                <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">연락처</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-md">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#about" class="block px-4 py-2 text-gray-300 hover:text-white transition">소개</a>
+                <a href="#skills" class="block px-4 py-2 text-gray-300 hover:text-white transition">기술</a>
+                <a href="#projects" class="block px-4 py-2 text-gray-300 hover:text-white transition">프로젝트</a>
+                <a href="#contact" class="block px-4 py-2 text-gray-300 hover:text-white transition">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen pt-32 pb-20 flex items-center justify-center bg-gradient-to-b from-slate-950 to-slate-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 text-white">양진수</h1>
+            <p class="text-xl sm:text-2xl md:text-3xl font-semibold text-indigo-400 mb-4">
+                <span id="typing-text"></span><span class="typing-cursor">|</span>
+            </p>
+            <p class="text-lg sm:text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                쿠팡 로켓, 그로스, 윙 판매를 하는 이커머스 1인 사업가
+            </p>
+
+            <!-- Stats Section -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                <div class="stat-card bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6 hover:border-indigo-500 transition">
+                    <div class="text-3xl font-bold text-indigo-400 mb-2">50+</div>
+                    <p class="text-sm text-gray-400">판매 상품</p>
+                </div>
+                <div class="stat-card bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6 hover:border-indigo-500 transition">
+                    <div class="text-3xl font-bold text-indigo-400 mb-2">1K+</div>
+                    <p class="text-sm text-gray-400">고객 확보</p>
+                </div>
+                <div class="stat-card bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6 hover:border-indigo-500 transition">
+                    <div class="text-3xl font-bold text-indigo-400 mb-2">98%</div>
+                    <p class="text-sm text-gray-400">만족도</p>
+                </div>
+                <div class="stat-card bg-slate-800/50 backdrop-blur border border-slate-700 rounded-lg p-6 hover:border-indigo-500 transition">
+                    <div class="text-3xl font-bold text-indigo-400 mb-2">3yr+</div>
+                    <p class="text-sm text-gray-400">운영 경력</p>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="#projects" class="inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-8 rounded-lg transition transform hover:scale-105 duration-200 mb-12">
+                포트폴리오 보기
+            </a>
+
+            <!-- Social Links -->
+            <div class="flex justify-center gap-6">
+                <a href="mailto:samuraideepe@naver.com" title="이메일" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-indigo-500 transition flex items-center justify-center group">
+                    <svg class="w-6 h-6 text-gray-300 group-hover:text-white transition" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+                <a href="https://instagram.com" target="_blank" title="인스타그램" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-indigo-500 transition flex items-center justify-center group">
+                    <svg class="w-6 h-6 text-gray-300 group-hover:text-white transition" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                    </svg>
+                </a>
+                <a href="https://twitter.com" target="_blank" title="트위터" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-indigo-500 transition flex items-center justify-center group">
+                    <svg class="w-6 h-6 text-gray-300 group-hover:text-white transition" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.953 4.57a10 10 0 002.856-3.915 9.953 9.953 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">소개</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <div class="w-48 h-48 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-xl overflow-hidden">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Head -->
+                            <circle cx="100" cy="70" r="35" fill="#FFD4A3"/>
+
+                            <!-- Hair -->
+                            <path d="M 65 70 Q 65 35 100 35 Q 135 35 135 70 L 135 75 Q 100 85 65 75 Z" fill="#2C1810"/>
+
+                            <!-- Eyes -->
+                            <circle cx="88" cy="65" r="4" fill="#000"/>
+                            <circle cx="112" cy="65" r="4" fill="#000"/>
+                            <circle cx="89.5" cy="63" r="1.5" fill="#fff"/>
+                            <circle cx="113.5" cy="63" r="1.5" fill="#fff"/>
+
+                            <!-- Smile -->
+                            <path d="M 88 75 Q 100 82 112 75" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                            <!-- Nose -->
+                            <line x1="100" y1="70" x2="100" y2="77" stroke="#000" stroke-width="1.5"/>
+
+                            <!-- Neck -->
+                            <rect x="92" y="100" width="16" height="10" fill="#FFD4A3"/>
+
+                            <!-- Shirt/Blazer -->
+                            <path d="M 60 110 Q 50 120 50 160 L 150 160 Q 150 120 140 110 L 100 105 Z" fill="#1F3A7F"/>
+
+                            <!-- Shirt collar -->
+                            <polygon points="90,110 100,115 110,110 105,112 100,111 95,112" fill="#FFFFFF"/>
+
+                            <!-- Tie -->
+                            <rect x="97" y="115" width="6" height="25" fill="#E74C3C"/>
+                            <polygon points="97,115 103,115 101,120 99,120" fill="#C0392B"/>
+
+                            <!-- Arms -->
+                            <ellipse cx="50" cy="130" rx="12" ry="28" fill="#FFD4A3" transform="rotate(-30 50 130)"/>
+                            <ellipse cx="150" cy="130" rx="12" ry="28" fill="#FFD4A3" transform="rotate(30 150 130)"/>
+
+                            <!-- Smile highlight -->
+                            <circle cx="100" cy="78" r="2" fill="#FFB347" opacity="0.6"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        안녕하세요. 저는 쿠팡 로켓과 그로스, 윙에서 다양한 상품을 판매하는 이커머스 1인 사업가 양진수입니다. 온라인 마케팅과 상품 소싱, 데이터 분석을 통해 지속적으로 성장하고 있습니다.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-slate-800 p-6 rounded-lg hover:bg-slate-700 transition">
+                            <h3 class="font-semibold text-indigo-400 mb-2">온라인 마케팅</h3>
+                            <p class="text-sm text-gray-400">효과적인 마케팅 전략</p>
+                        </div>
+                        <div class="bg-slate-800 p-6 rounded-lg hover:bg-slate-700 transition">
+                            <h3 class="font-semibold text-indigo-400 mb-2">상품 소싱</h3>
+                            <p class="text-sm text-gray-400">우수한 상품 발굴 능력</p>
+                        </div>
+                        <div class="bg-slate-800 p-6 rounded-lg hover:bg-slate-700 transition">
+                            <h3 class="font-semibold text-indigo-400 mb-2">데이터 분석</h3>
+                            <p class="text-sm text-gray-400">성과 기반 의사결정</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">기술 스택</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- HTML -->
+                <div class="skill-card bg-slate-900 p-8 rounded-lg text-center hover:transform hover:scale-105 hover:shadow-xl transition">
+                    <div class="mb-4 flex justify-center">
+                        <svg class="w-16 h-16 text-orange-500" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                            <!-- Left bracket -->
+                            <path d="M 8 6 L 5 12 L 8 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Right bracket -->
+                            <path d="M 16 6 L 19 12 L 16 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">HTML</h3>
+                    <p class="text-gray-400">구조적이고 의미있는 마크업</p>
+                </div>
+
+                <!-- CSS -->
+                <div class="skill-card bg-slate-900 p-8 rounded-lg text-center hover:transform hover:scale-105 hover:shadow-xl transition">
+                    <div class="mb-4 flex justify-center">
+                        <svg class="w-16 h-16 text-blue-500" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                            <!-- Left curly brace -->
+                            <path d="M 8 8 Q 6 8 6 10 L 6 14 Q 6 16 8 16 L 12 16 Q 12 16 12 12 Q 12 8 12 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Right curly brace -->
+                            <path d="M 16 8 Q 18 8 18 10 L 18 14 Q 18 16 16 16 L 12 16 Q 12 16 12 12 Q 12 8 12 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">CSS</h3>
+                    <p class="text-gray-400">반응형 디자인과 애니메이션</p>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="skill-card bg-slate-900 p-8 rounded-lg text-center hover:transform hover:scale-105 hover:shadow-xl transition">
+                    <div class="mb-4 flex justify-center">
+                        <svg class="w-16 h-16 text-yellow-500" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                            <!-- Left arrow -->
+                            <path d="M 6 12 L 10 8 M 6 12 L 10 16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Right arrow -->
+                            <path d="M 18 12 L 14 8 M 18 12 L 14 16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Center line -->
+                            <line x1="10" y1="12" x2="14" y2="12" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">JavaScript</h3>
+                    <p class="text-gray-400">인터랙티브 기능 구현</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">프로젝트</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-slate-800 rounded-lg overflow-hidden hover:shadow-2xl transition transform hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-24 h-24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shopping Bag Icon -->
+                            <path d="M 60 80 L 65 50 Q 65 40 75 40 L 125 40 Q 135 40 135 50 L 140 80 M 65 80 L 135 80 L 130 150 Q 130 160 120 160 L 80 160 Q 70 160 70 150 Z" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Handle -->
+                            <path d="M 80 50 Q 100 30 120 50" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">쿠팡 로켓 판매 채널 구축</h3>
+                        <p class="text-gray-400 mb-4">쿠팡 로켓을 통한 상품 판매 채널 확대 및 최적화</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-500/20 text-indigo-300 text-xs px-3 py-1 rounded-full">이커머스</span>
+                            <span class="bg-indigo-500/20 text-indigo-300 text-xs px-3 py-1 rounded-full">마케팅</span>
+                        </div>
+                        <a href="#" class="inline-block text-indigo-400 hover:text-indigo-300 font-medium">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-slate-800 rounded-lg overflow-hidden hover:shadow-2xl transition transform hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-24 h-24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Box Icon -->
+                            <path d="M 50 60 L 100 40 L 150 60 L 150 140 Q 150 150 140 150 L 60 150 Q 50 150 50 140 Z" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Inner cross -->
+                            <line x1="100" y1="40" x2="100" y2="150" stroke="#FFFFFF" stroke-width="3" opacity="0.6"/>
+                            <!-- Grid lines -->
+                            <line x1="75" y1="55" x2="75" y2="145" stroke="#FFFFFF" stroke-width="3" opacity="0.5"/>
+                            <line x1="125" y1="55" x2="125" y2="145" stroke="#FFFFFF" stroke-width="3" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">그로스 윙 상품 관리 시스템</h3>
+                        <p class="text-gray-400 mb-4">그로스 윙 플랫폼에서의 효율적인 상품 관리 체계</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-500/20 text-indigo-300 text-xs px-3 py-1 rounded-full">시스템</span>
+                            <span class="bg-indigo-500/20 text-indigo-300 text-xs px-3 py-1 rounded-full">관리</span>
+                        </div>
+                        <a href="#" class="inline-block text-indigo-400 hover:text-indigo-300 font-medium">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-slate-800 rounded-lg overflow-hidden hover:shadow-2xl transition transform hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-24 h-24" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Browser Window -->
+                            <rect x="40" y="50" width="120" height="100" rx="6" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Browser header -->
+                            <line x1="40" y1="70" x2="160" y2="70" stroke="#FFFFFF" stroke-width="4"/>
+                            <!-- Window controls -->
+                            <circle cx="55" cy="60" r="2.5" fill="#FFFFFF"/>
+                            <circle cx="67" cy="60" r="2.5" fill="#FFFFFF"/>
+                            <circle cx="79" cy="60" r="2.5" fill="#FFFFFF"/>
+                            <!-- Content lines -->
+                            <line x1="50" y1="85" x2="110" y2="85" stroke="#FFFFFF" stroke-width="3"/>
+                            <line x1="50" y1="105" x2="150" y2="105" stroke="#FFFFFF" stroke-width="3" opacity="0.6"/>
+                            <line x1="50" y1="120" x2="150" y2="120" stroke="#FFFFFF" stroke-width="3" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">개인 포트폴리오 웹사이트</h3>
+                        <p class="text-gray-400 mb-4">모던하고 반응형의 개인 프로필 웹사이트</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-500/20 text-indigo-300 text-xs px-3 py-1 rounded-full">웹개발</span>
+                            <span class="bg-indigo-500/20 text-indigo-300 text-xs px-3 py-1 rounded-full">포트폴리오</span>
+                        </div>
+                        <a href="#" class="inline-block text-indigo-400 hover:text-indigo-300 font-medium">자세히 보기 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">연락처</h2>
+            <div class="bg-slate-900 rounded-lg p-8 md:p-12">
+                <div class="text-center mb-8">
+                    <p class="text-lg text-gray-300 mb-6">궁금한 점이 있으신가요? 편하게 연락해 주세요.</p>
+                    <a href="mailto:samuraideepe@naver.com" class="inline-flex items-center gap-3 text-indigo-400 hover:text-indigo-300 transition text-xl font-semibold">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        samuraideepe@naver.com
+                    </a>
+                </div>
+
+                <form class="mt-12 space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">이름</label>
+                        <input type="text" placeholder="이름을 입력해주세요" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">이메일</label>
+                        <input type="email" placeholder="이메일을 입력해주세요" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">메시지</label>
+                        <textarea placeholder="메시지를 입력해주세요" rows="5" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200">
+                        메시지 보내기
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2026 양진수. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

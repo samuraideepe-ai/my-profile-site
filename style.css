@@ -1,0 +1,148 @@
+/* Custom styles and animations */
+
+/* Typing Cursor Animation */
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+.typing-cursor {
+    animation: blink 1s infinite;
+    display: inline-block;
+    margin-left: 2px;
+}
+
+/* Fade In Animation for sections */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.fade-in.visible {
+    opacity: 1;
+}
+
+/* Skill card lift effect */
+.skill-card {
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.3);
+    transform: translateY(-8px);
+}
+
+/* Project card styles */
+.project-card {
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.3);
+}
+
+/* Smooth scrolling offset for fixed navbar */
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Navigation links active state */
+.nav-link.active {
+    color: rgb(99, 102, 241);
+}
+
+/* Form input focus states */
+input:focus,
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Responsive text sizing */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.875rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+}
+
+/* Smooth transitions */
+a,
+button {
+    transition: all 0.2s ease;
+}
+
+/* Hero section gradient animation */
+#home {
+    position: relative;
+    overflow: hidden;
+}
+
+#home::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.1) 0%,
+        transparent 70%
+    );
+    animation: float 15s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(30px, -30px);
+    }
+}
+
+/* Mobile menu smooth transition */
+#mobile-menu {
+    transition: all 0.3s ease;
+    max-height: 0;
+    overflow: hidden;
+}
+
+#mobile-menu.show {
+    max-height: 500px;
+}
+
+/* Stat card styles */
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    background: rgba(99, 102, 241, 0.1);
+    transform: translateY(-4px);
+    border-color: rgb(99, 102, 241);
+    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.2);
+}
